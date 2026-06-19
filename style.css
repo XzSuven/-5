@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.top-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.form-block {
+  flex: 0 0 300px;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.form-block label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6b7280;
+  margin-bottom: 5px;
+}
+.form-block input, .form-block select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1a1a2e;
+  background: #f0f2f5;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.form-block input:focus, .form-block select:focus {
+  border-color: #4a6fa5;
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.15);
+  background: #ffffff;
+}
+.form-block select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.card-inputs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.card-inputs input {
+  flex: 1;
+  text-align: center;
+  letter-spacing: 3px;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  padding: 8px 4px;
+}
+
+.expireDate label {
+  display: block;
+}
+.expireDate {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.expireDate__selects {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.expireDate__selects select {
+  flex: 1;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #ffffff;
+  background: #1a1a2e;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-submit:hover {
+  opacity: 0.82;
+}
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.card-preview {
+  flex: 0 0 300px;
+  height: 180px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  transition: background 0.4s;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+.card-preview::before, .card-preview::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.card-preview::before {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  right: -50px;
+}
+.card-preview::after {
+  width: 130px;
+  height: 130px;
+  bottom: -40px;
+  left: 20px;
+}
+.card-preview.bank-Sber {
+  background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047);
+}
+.card-preview.bank-T-bank {
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c, #444444);
+}
+.card-preview.bank-Alfa-bank {
+  background: linear-gradient(135deg, #7f0000, #b71c1c, #e53935);
+}
+
+.card-bank {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-ps {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card-chip {
+  position: absolute;
+  top: 48px;
+  left: 18px;
+  width: 34px;
+  height: 26px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #c8922a, #f0c060, #c8922a);
+}
+
+.card-number {
+  position: absolute;
+  bottom: 52px;
+  left: 0;
+  right: 0;
+  font-family: "Courier New", monospace;
+  font-size: 17px;
+  letter-spacing: 4px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card-holder {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-expireDate {
+  position: absolute;
+  bottom: 18px;
+  right: 16px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.table h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+.table-wrap {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table thead tr {
+  background: #f0f2f5;
+  border-bottom: 1px solid #d0d5dd;
+}
+table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6b7280;
+}
+table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgb(230.82, 234.044, 238.88);
+  color: #1a1a2e;
+}
+table td.mono {
+  font-family: "Courier New", monospace;
+  letter-spacing: 2px;
+}
+table tbody tr {
+  transition: background 0.12s;
+}
+table tbody tr:hover {
+  background: rgb(249.9, 249.9, 249.9);
+}
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-row td {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  padding: 1.5rem;
+}
+
+/*# sourceMappingURL=style.css.map */

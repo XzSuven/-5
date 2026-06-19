@@ -1,0 +1,291 @@
+// ── ПЕРЕМЕННЫЕ ────────────────────────────────────────
+$bg:        #f0f2f5
+$surface:   #ffffff
+$border:    #d0d5dd
+$text:      #1a1a2e
+$muted:     #6b7280
+$radius:    10px
+$font:      'Segoe UI', system-ui, sans-serif
+$mono:      'Courier New', monospace
+
+// Цвета банков
+$bank-sber:      #1b5e20, #2e7d32, #43a047
+$bank-t-bank:    #1a1a1a, #2c2c2c, #444444
+$bank-alfa-bank: #7f0000, #b71c1c, #e53935
+$bank-default:   #1a1a2e, #16213e, #0f3460
+
+// ── МИКСИНЫ ───────────────────────────────────────────
+=flex($dir: row, $align: stretch, $justify: flex-start)
+  display: flex
+  flex-direction: $dir
+  align-items: $align
+  justify-content: $justify
+
+=field-base
+  width: 100%
+  padding: 8px 12px
+  font-size: 14px
+  font-family: $font
+  color: $text
+  background: $bg
+  border: 1px solid $border
+  border-radius: $radius
+  outline: none
+  transition: border-color .2s, box-shadow .2s
+  appearance: none
+
+  &:focus
+    border-color: #4a6fa5
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, .15)
+    background: $surface
+
+// ── СБРОС ─────────────────────────────────────────────
+*
+  box-sizing: border-box
+  margin: 0
+  padding: 0
+
+body
+  font-family: $font
+  background: $bg
+  color: $text
+  min-height: 100vh
+  padding: 2rem
+
+// ── ВЕРХНЯЯ ЧАСТЬ: форма + карточка ──────────────────
+.top-layout
+  +flex(row, flex-start, flex-start)
+  gap: 2.5rem
+  flex-wrap: wrap
+  margin-bottom: 2rem
+
+// ── ФОРМА ─────────────────────────────────────────────
+.form-block
+  flex: 0 0 300px
+  background: $surface
+  border: 1px solid $border
+  border-radius: 16px
+  padding: 1.5rem
+  +flex(column, stretch, flex-start)
+  gap: 14px
+
+  label
+    display: block
+    font-size: 11px
+    font-weight: 600
+    text-transform: uppercase
+    letter-spacing: .6px
+    color: $muted
+    margin-bottom: 5px
+
+  input, select
+    +field-base
+
+  select
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E")
+    background-repeat: no-repeat
+    background-position: right 12px center
+    padding-right: 32px
+    cursor: pointer
+
+// Блок номера карты — 4 поля в ряд
+.card-inputs
+  +flex(row, center, flex-start)
+  gap: 6px
+
+  input
+    flex: 1
+    text-align: center
+    letter-spacing: 3px
+    font-family: $mono
+    font-size: 15px
+    padding: 8px 4px
+
+// Срок действия — месяц и год рядом
+.expireDate
+  label
+    display: block
+
+  +flex(column, stretch, flex-start)
+  gap: 5px
+
+  &__selects
+    +flex(row, center, flex-start)
+    gap: 8px
+
+    select
+      flex: 1
+
+// Кнопка добавить
+.btn-submit
+  width: 100%
+  padding: 10px
+  font-size: 14px
+  font-weight: 600
+  font-family: $font
+  color: $surface
+  background: $text
+  border: none
+  border-radius: $radius
+  cursor: pointer
+  letter-spacing: .3px
+  transition: opacity .15s, transform .1s
+
+  &:hover
+    opacity: .82
+
+  &:active
+    transform: scale(.98)
+
+// ── ПРЕДПРОСМОТР КАРТЫ ────────────────────────────────
+.card-preview
+  flex: 0 0 300px
+  height: 180px
+  border-radius: 18px
+  position: relative
+  overflow: hidden
+  color: #fff
+  background: linear-gradient(135deg, nth($bank-default, 1), nth($bank-default, 2), nth($bank-default, 3))
+  transition: background .4s
+  box-shadow: 0 8px 32px rgba(0,0,0,.18)
+
+  // Декоративные круги
+  &::before, &::after
+    content: ''
+    position: absolute
+    border-radius: 50%
+    background: rgba(255,255,255,.06)
+
+  &::before
+    width: 200px
+    height: 200px
+    top: -60px
+    right: -50px
+
+  &::after
+    width: 130px
+    height: 130px
+    bottom: -40px
+    left: 20px
+
+  // Цвета по банку
+  &.bank-Sber
+    background: linear-gradient(135deg, nth($bank-sber, 1), nth($bank-sber, 2), nth($bank-sber, 3))
+
+  &.bank-T-bank
+    background: linear-gradient(135deg, nth($bank-t-bank, 1), nth($bank-t-bank, 2), nth($bank-t-bank, 3))
+
+  &.bank-Alfa-bank
+    background: linear-gradient(135deg, nth($bank-alfa-bank, 1), nth($bank-alfa-bank, 2), nth($bank-alfa-bank, 3))
+
+.card-bank
+  position: absolute
+  top: 14px
+  left: 18px
+  font-size: 15px
+  font-weight: 700
+  letter-spacing: 1px
+
+.card-ps
+  position: absolute
+  top: 12px
+  right: 16px
+  font-size: 13px
+  font-weight: 700
+
+.card-chip
+  position: absolute
+  top: 48px
+  left: 18px
+  width: 34px
+  height: 26px
+  border-radius: 5px
+  background: linear-gradient(135deg, #c8922a, #f0c060, #c8922a)
+
+.card-number
+  position: absolute
+  bottom: 52px
+  left: 0
+  right: 0
+  font-family: $mono
+  font-size: 17px
+  letter-spacing: 4px
+  text-align: center
+  text-shadow: 0 1px 3px rgba(0,0,0,.3)
+
+.card-holder
+  position: absolute
+  bottom: 18px
+  left: 18px
+  font-size: 11px
+  letter-spacing: 1.5px
+  text-transform: uppercase
+  opacity: .85
+  max-width: 180px
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+
+.card-expireDate
+  position: absolute
+  bottom: 18px
+  right: 16px
+  font-size: 11px
+  letter-spacing: 1px
+  opacity: .85
+
+// ── ТАБЛИЦА ───────────────────────────────────────────
+.table
+  h2
+    font-size: 1rem
+    font-weight: 600
+    color: $muted
+    margin-bottom: .75rem
+
+.table-wrap
+  background: $surface
+  border: 1px solid $border
+  border-radius: 16px
+  overflow: hidden
+
+table
+  width: 100%
+  border-collapse: collapse
+  font-size: 13px
+
+  thead tr
+    background: $bg
+    border-bottom: 1px solid $border
+
+  th
+    text-align: left
+    padding: 10px 14px
+    font-size: 11px
+    font-weight: 600
+    text-transform: uppercase
+    letter-spacing: .6px
+    color: $muted
+
+  td
+    padding: 11px 14px
+    border-bottom: 1px solid darken($bg, 3%)
+    color: $text
+
+    &.mono
+      font-family: $mono
+      letter-spacing: 2px
+
+  tbody tr
+    transition: background .12s
+
+    &:hover
+      background: darken($surface, 2%)
+
+    &:last-child td
+      border-bottom: none
+
+.empty-row td
+  text-align: center
+  color: $muted
+  font-style: italic
+  padding: 1.5rem

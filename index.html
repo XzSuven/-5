@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Форма оплаты</title>
+</head>
+<body>
+
+<div class="top-layout">
+
+    <!-- ФОРМА -->
+    <div class="form-block">
+        <div class="bank">
+            <label for="bank">Банк</label>
+            <select id="bank">
+                <option value="">Выберите ваш банк</option>
+                <option value="Sber">Сбер</option>
+                <option value="T-bank">Т-Банк</option>
+                <option value="Alfa-bank">Альфа-банк</option>
+            </select>
+        </div>
+
+        <div class="ps">
+            <label for="ps">Платёжная система</label>
+            <select id="ps">
+                <option value="">Выберите систему</option>
+                <option value="Mir">Мир</option>
+                <option value="Visa">Виза</option>
+                <option value="MasterCard">МастерКард</option>
+            </select>
+        </div>
+
+        <div class="cardNum">
+            <label>Номер карты</label>
+            <div class="card-inputs">
+                <input type="text" id="n1" maxlength="4" placeholder="0000" inputmode="numeric">
+                <input type="text" id="n2" maxlength="4" placeholder="0000" inputmode="numeric">
+                <input type="text" id="n3" maxlength="4" placeholder="0000" inputmode="numeric">
+                <input type="text" id="n4" maxlength="4" placeholder="0000" inputmode="numeric">
+            </div>
+        </div>
+
+        <div class="cardHolder">
+            <label for="name">Держатель карты</label>
+            <input type="text" id="name" placeholder="YOUR NAME" autocomplete="off">
+        </div>
+
+        <div class="expireDate">
+            <label>Срок действия</label>
+            <div class="expireDate__selects">
+                <select id="month">
+                    <option value="">Месяц</option>
+                    <option>01</option><option>02</option><option>03</option>
+                    <option>04</option><option>05</option><option>06</option>
+                    <option>07</option><option>08</option><option>09</option>
+                    <option>10</option><option>11</option><option>12</option>
+                </select>
+                <select id="year">
+                    <option value="">Год</option>
+                    <option>2025</option><option>2026</option><option>2027</option>
+                    <option>2028</option><option>2029</option><option>2030</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-submit" id="submitBtn">Добавить карту</button>
+    </div>
+
+    <!-- превью карты -->
+    <div class="card-preview" id="cardPreview">
+        <span class="card-bank" id="cBank">БАНК</span>
+        <span class="card-ps" id="cPs">●●●</span>
+        <div class="card-chip"></div>
+        <div class="card-number" id="cardNum">•••• •••• •••• ••••</div>
+        <div class="card-holder" id="cHolder">ИМЯ ДЕРЖАТЕЛЯ</div>
+        <div class="card-expireDate" id="cExpire">MM/YY</div>
+    </div>
+
+</div>
+
+<!-- таблицы -->
+<section class="table">
+    <h2>Сохранённые карты</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Банк</th>
+                <th>Платёжная система</th>
+                <th>Номер карты</th>
+                <th>Имя держателя</th>
+                <th>Срок действия</th>
+            </tr>
+            </thead>
+            <tbody id="cardBody">
+            <tr class="empty-row">
+                <td colspan="5">Карты ещё не добавлены</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
